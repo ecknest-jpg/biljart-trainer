@@ -2,7 +2,7 @@
 <html lang="nl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153b30"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Biljart Trainer 1.0.7</title>
+<title>Biljart Trainer 1.0.8</title>
 <style>
 :root{--green:#153b30;--green2:#215743;--paper:#f3f6f3;--line:#d8e1da;--ink:#17231e;--muted:#66766d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -20,7 +20,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 #updateGate{position:fixed;inset:0;background:rgba(12,28,21,.94);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}#updateGate.show{display:flex}#updateGate .updateCard{max-width:380px;background:#fff;color:#17231e;border-radius:18px;padding:24px}#updateGate h2{font-size:22px;margin:0 0 10px}#updateGate p{color:#53645b}#updateGate button{background:var(--green);color:white;border:0;width:100%;margin-top:12px;font-weight:700}
 @media(max-width:800px){main{grid-template-columns:1fr;padding:6px;gap:8px}button{min-height:44px;font-size:15px}.toolbar{gap:6px}.toolbar button{font-size:14px;padding:9px 8px;flex:1 1 calc(50% - 6px)}.table-wrap{padding:4px;max-width:100%;margin:auto}.table-wrap svg#table{width:100%;height:auto;max-height:none;touch-action:none}.side{display:flex}header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}main>.panel{padding:9px}}
 </style></head><body>
-<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.7</div></header>
+<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.8</div></header>
 <main>
 <section class="panel">
 <h1>Patroon-editor</h1><p class="sub">Kies een spelsoort en plaats de ballen op de matchtafel.</p>
@@ -55,30 +55,35 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.0.7';\nconst $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
+const APP_VERSION='1.0.8';\nconst $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
 const svg=$('table');let game='three',tool='select',diamondsOn=true,drag=null,drawing=null,activeId=null;
 let balls=[],paths=[];
 let patterns=[];try{patterns=JSON.parse(localStorage.getItem('biljartTrainer.patterns')||'[]')}catch(e){patterns=[]}
 
-async function checkForUpdate(){
+async function checkForUpdate(force=false){
  const gate=$('updateGate'),msg=$('updateMessage'),btn=$('updateNow');
  const compare=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
- btn.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('appv',Date.now());location.replace(u.toString())});
+ btn.onclick=()=>checkForUpdate(true);
  try{
-  const response=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});
+  const response=await fetch('./version.json?fresh='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('Versiecontrole niet beschikbaar');
   const latest=await response.json();
-  if(latest.version&&compare(latest.version,APP_VERSION)>0){
-   gate.classList.add('show');
-   msg.textContent='Versie '+latest.version+' is beschikbaar. Je gebruikt '+APP_VERSION+'. Werk bij om verder te gaan.';
-   const key='biljartTrainer.updateAttempt.'+latest.version;
-   if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');setTimeout(()=>{const u=new URL(location.href);u.searchParams.set('appv',Date.now());location.replace(u.toString())},900)}
-  }else if(latest.version&&compare(latest.version,APP_VERSION)===0){
-   sessionStorage.removeItem('biljartTrainer.updateAttempt.'+latest.version);
-   $('appVersion').textContent='VERSIE '+APP_VERSION+' • ACTUEEL';
-  }else{$('appVersion').textContent='VERSIE '+APP_VERSION}
+  if(!latest.version)throw new Error('Versienummer ontbreekt');
+  if(compare(latest.version,APP_VERSION)<=0){
+   gate.classList.remove('show');$('appVersion').textContent='VERSIE '+APP_VERSION+' • ACTUEEL';return;
+  }
+  gate.classList.add('show');
+  msg.textContent='Nieuwe versie '+latest.version+' gevonden. De nieuwste app wordt nu opgehaald…';
+  btn.textContent='Opnieuw proberen';
+  const fresh=await fetch('./index.html?fresh='+Date.now(),{cache:'no-store'});
+  if(!fresh.ok)throw new Error('Nieuwe appversie is nog niet gepubliceerd');
+  const source=await fresh.text(),match=source.match(/const APP_VERSION='([^']+)'/);
+  if(!match||compare(match[1],latest.version)<0)throw new Error('GitHub Pages is de nieuwe versie nog aan het publiceren');
+  if(compare(match[1],APP_VERSION)>0){msg.textContent='Versie '+match[1]+' wordt geladen…';document.open();document.write(source);document.close();return;}
+  throw new Error('De nieuwste appversie kon niet worden bevestigd');
  }catch(err){
-  $('appVersion').textContent='VERSIE '+APP_VERSION+' • OFFLINE';
+  gate.classList.add('show');msg.textContent='Automatisch bijwerken lukt nog niet: '+err.message+'. Controleer je internetverbinding en probeer opnieuw.';
+  btn.textContent='Opnieuw proberen';$('appVersion').textContent='VERSIE '+APP_VERSION+' • UPDATE NODIG';
  }
 }
 
