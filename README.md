@@ -16,7 +16,7 @@ https://ecknest-jpg.github.io/biljart-trainer/
 
 ## Versie
 
-De huidige startversie is **1.0.5**.
+De huidige startversie is **1.0.6**.
 
 ## Let op
 
