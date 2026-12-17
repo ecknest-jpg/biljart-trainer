@@ -2,7 +2,7 @@
 <html lang="nl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153b30"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Biljart Trainer 1.0.6</title>
+<title>Biljart Trainer 1.0.7</title>
 <style>
 :root{--green:#153b30;--green2:#215743;--paper:#f3f6f3;--line:#d8e1da;--ink:#17231e;--muted:#66766d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -20,7 +20,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 #updateGate{position:fixed;inset:0;background:rgba(12,28,21,.94);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}#updateGate.show{display:flex}#updateGate .updateCard{max-width:380px;background:#fff;color:#17231e;border-radius:18px;padding:24px}#updateGate h2{font-size:22px;margin:0 0 10px}#updateGate p{color:#53645b}#updateGate button{background:var(--green);color:white;border:0;width:100%;margin-top:12px;font-weight:700}
 @media(max-width:800px){main{grid-template-columns:1fr;padding:6px;gap:8px}button{min-height:44px;font-size:15px}.toolbar{gap:6px}.toolbar button{font-size:14px;padding:9px 8px;flex:1 1 calc(50% - 6px)}.table-wrap{padding:4px;max-width:100%;margin:auto}.table-wrap svg#table{width:100%;height:auto;max-height:none;touch-action:none}.side{display:flex}header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}main>.panel{padding:9px}}
 </style></head><body>
-<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.6</div></header>
+<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.7</div></header>
 <main>
 <section class="panel">
 <h1>Patroon-editor</h1><p class="sub">Kies een spelsoort en plaats de ballen op de matchtafel.</p>
@@ -55,7 +55,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.0.6';\nconst $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
+const APP_VERSION='1.0.7';\nconst $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
 const svg=$('table');let game='three',tool='select',diamondsOn=true,drag=null,drawing=null,activeId=null;
 let balls=[],paths=[];
 let patterns=[];try{patterns=JSON.parse(localStorage.getItem('biljartTrainer.patterns')||'[]')}catch(e){patterns=[]}
@@ -87,22 +87,22 @@ function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setT
 function draw(){
  $('markings').innerHTML='';$('paths').innerHTML='';$('balls').innerHTML='';$('diamonds').innerHTML='';
  if(game==='kader47'||game==='kader71'){let rows=game==='kader47'?3:2;for(let i=1;i<3;i++)node('line',{x1:X+W*i/3,y1:Y,x2:X+W*i/3,y2:Y+H,stroke:'#e9e1c9','stroke-width':1.3,opacity:.8},$('markings'));for(let i=1;i<rows;i++)node('line',{x1:X,y1:Y+H*i/rows,x2:X+W,y2:Y+H*i/rows,stroke:'#e9e1c9','stroke-width':1.3,opacity:.8},$('markings'))}
- if(diamondsOn){for(let i=0;i<=8;i++){let y=Y+H*i/8;node('circle',{cx:X-9.5,cy:y,r:5,fill:'#f1dfba',stroke:'#493b2b','stroke-width':1},$('diamonds'));node('circle',{cx:X+W+9.5,cy:y,r:5,fill:'#f1dfba',stroke:'#493b2b','stroke-width':1},$('diamonds'))}for(let i=0;i<=4;i++){let x=X+W*i/4;node('circle',{cx:x,cy:Y-9.5,r:5,fill:'#f1dfba',stroke:'#493b2b','stroke-width':1},$('diamonds'));node('circle',{cx:x,cy:Y+H+9.5,r:5,fill:'#f1dfba',stroke:'#493b2b','stroke-width':1},$('diamonds'))}}
+ if(diamondsOn){for(let i=0;i<=8;i++){let y=Y+H*i/8;node('circle',{cx:X-9.5,cy:y,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'));node('circle',{cx:X+W+9.5,cy:y,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'))}for(let i=0;i<=4;i++){let x=X+W*i/4;node('circle',{cx:x,cy:Y-9.5,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'));node('circle',{cx:x,cy:Y+H+9.5,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'))}}
  if($('viewMode').value==='system'){for(let i=0;i<=8;i++){let y=Y+H*i/8;node('text',{x:X-16,y:y+3,'font-size':10,fill:'#fff','text-anchor':'middle'},$('diamonds')).textContent=i;node('text',{x:X+W+16,y:y+3,'font-size':10,fill:'#fff','text-anchor':'middle'},$('diamonds')).textContent=i}}
  paths.forEach((p,i)=>{let d=p.points.map((q,j)=>(j?'L':'M')+q.x+' '+q.y).join(' ');node('path',{d:d,fill:'none',stroke:p.kind==='arrow'?'#f4d36d':'#fff4c9','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':p.kind==='arrow'?'none':'7 5','marker-end':p.kind==='arrow'?'url(#arrowhead)':null,'data-path':i},$('paths'))});
  balls.forEach(b=>{let g=node('g',{transform:'translate('+b.x+' '+b.y+')','data-ball':b.id},$('balls'));node('circle',{r:15,fill:b.c,stroke:'#555','stroke-width':1.5,'data-ball':b.id},g);node('text',{y:1,'font-size':10,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central',fill:'#333','pointer-events':'none'},g).textContent=b.name});
 }
-function pointFromClient(clientX,clientY){const pt=svg.createSVGPoint();pt.x=clientX;pt.y=clientY;const matrix=svg.getScreenCTM();const q=matrix?pt.matrixTransform(matrix.inverse()):{x:X+W/2,y:Y+H/2};return{x:Math.max(X+15,Math.min(X+W-15,q.x)),y:Math.max(Y+15,Math.min(Y+H-15,q.y))}}
+function pointFromClient(clientX,clientY){const r=svg.getBoundingClientRect();const q={x:(clientX-r.left)*400/r.width,y:(clientY-r.top)*800/r.height};return{x:Math.max(X+15,Math.min(X+W-15,q.x)),y:Math.max(Y+15,Math.min(Y+H-15,q.y))}}
 function ballAt(p){for(let i=balls.length-1;i>=0;i--)if(Math.hypot(balls[i].x-p.x,balls[i].y-p.y)<25)return balls[i];return null}
 function startAt(p,target){let b=ballAt(p);if(tool==='select'){if(b)drag=b;return}if(tool==='place'){if(b){toast('Tik op een lege plek');return}if(balls.length>=3){toast('Er staan al drie ballen. Kies Wissen om een bal te verwijderen.');return}let next=[{id:'white',c:'#f5f3e8',name:'Wit'},{id:'yellow',c:'#e6c92c',name:'Geel'},{id:'red',c:'#d52d2d',name:'Rood'}].find(z=>!balls.some(v=>v.id===z.id));balls.push({...next,x:p.x,y:p.y});draw();toast(next.name+' geplaatst ('+balls.length+'/3)');return}if(tool==='erase'){if(b){balls=balls.filter(z=>z.id!==b.id);draw();toast('Bal verwijderd');return}let pathEl=target&&target.closest?target.closest('[data-path]'):null;if(pathEl){paths.splice(Number(pathEl.getAttribute('data-path')),1);draw();toast('Lijn verwijderd')}return}if(tool==='line'||tool==='arrow')drawing={kind:tool,points:[p]}}
 function moveTo(p){if(drag){drag.x=p.x;drag.y=p.y;draw()}else if(drawing){let last=drawing.points[drawing.points.length-1];if(Math.hypot(last.x-p.x,last.y-p.y)>3){drawing.points.push(p);draw();let d=drawing.points.map((q,i)=>(i?'L':'M')+q.x+' '+q.y).join(' ');node('path',{d,fill:'none',stroke:'#fff4c9','stroke-width':3,'stroke-dasharray':'5 4','pointer-events':'none'},$('paths'))}}}
 function finish(){if(drawing){if(drawing.points.length>1)paths.push(drawing);drawing=null;draw()}drag=null}
 // Pointer Events: werkt voor aanraken, Apple Pencil en muis in Safari en desktop.
 let activePointer=null;
-svg.addEventListener('pointerdown',e=>{e.preventDefault();activePointer=e.pointerId;try{svg.setPointerCapture(e.pointerId)}catch(err){}startAt(pointFromClient(e.clientX,e.clientY),e.target)});
+svg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();activePointer=e.pointerId;try{svg.setPointerCapture(e.pointerId)}catch(err){}startAt(pointFromClient(e.clientX,e.clientY),e.target)});
 svg.addEventListener('pointermove',e=>{if(activePointer!==e.pointerId)return;e.preventDefault();if(drag||drawing)moveTo(pointFromClient(e.clientX,e.clientY))});
 function endPointer(e){if(activePointer!==e.pointerId)return;activePointer=null;finish()}
-svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);svg.addEventListener('lostpointercapture',()=>{activePointer=null;finish()});
+svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);svg.addEventListener('lostpointercapture',()=>{if(activePointer!==null){activePointer=null;finish()}});
 $('tools').querySelectorAll('[data-tool]').forEach(btn=>btn.addEventListener('click',()=>{tool=btn.dataset.tool;$('tools').querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===btn));toast('Gereedschap: '+btn.textContent)}));
 $('game').addEventListener('change',()=>{game=$('game').value;draw()});$('viewMode').addEventListener('change',()=>draw());
 $('diamondsBtn').addEventListener('click',()=>{diamondsOn=!diamondsOn;$('diamondsBtn').textContent=diamondsOn?'◇ Diamonds aan':'◇ Diamonds uit';$('diamondsBtn').classList.toggle('active',diamondsOn);draw()});
