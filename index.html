@@ -58,7 +58,10 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 const APP_VERSION='1.0.11';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
 const svg=$('table');let game='three',tool='select',diamondsOn=true,drag=null,drawing=null,activeId=null;
-let balls=[],paths=[],pathMode='straight',undoStack=[];\nfunction rememberUndo(){undoStack.push({balls:JSON.parse(JSON.stringify(balls)),paths:JSON.parse(JSON.stringify(paths))});if(undoStack.length>60)undoStack.shift();$('undoBtn').disabled=false}\nfunction undo(){if(!undoStack.length){toast('Niets om ongedaan te maken');return}const state=undoStack.pop();balls=state.balls;paths=state.paths;draw();$('undoBtn').disabled=!undoStack.length;toast('Laatste wijziging ongedaan gemaakt')}\n
+let balls=[],paths=[],pathMode='straight',undoStack=[];
+function rememberUndo(){undoStack.push({balls:JSON.parse(JSON.stringify(balls)),paths:JSON.parse(JSON.stringify(paths))});if(undoStack.length>60)undoStack.shift();$('undoBtn').disabled=false}
+function undo(){if(!undoStack.length){toast('Niets om ongedaan te maken');return}const state=undoStack.pop();balls=state.balls;paths=state.paths;draw();$('undoBtn').disabled=!undoStack.length;toast('Laatste wijziging ongedaan gemaakt')}
+
 let patterns=[];try{patterns=JSON.parse(localStorage.getItem('biljartTrainer.patterns')||'[]')}catch(e){patterns=[]}
 
 async function checkForUpdate(force=false){
@@ -127,7 +130,8 @@ $('tools').querySelectorAll('[data-tool]').forEach(btn=>btn.addEventListener('cl
 $('game').addEventListener('change',()=>{game=$('game').value;draw()});$('viewMode').addEventListener('change',()=>draw());
 $('diamondsBtn').addEventListener('click',()=>{diamondsOn=!diamondsOn;$('diamondsBtn').textContent=diamondsOn?'◇ Diamonds aan':'◇ Diamonds uit';$('diamondsBtn').classList.toggle('active',diamondsOn);draw()});
 $('pathModeBtn').addEventListener('click',()=>{pathMode=pathMode==='straight'?'curve':'straight';$('pathModeBtn').textContent=pathMode==='straight'?'Lijnvorm: Recht':'Lijnvorm: Vrije curve';$('pathModeBtn').classList.toggle('active',pathMode==='curve');toast(pathMode==='straight'?'Rechte lijn: begin- en eindpunt':'Vrije curve: teken met je vinger')});
-$('undoBtn').addEventListener('click',undo);\n$('clearLinesBtn').addEventListener('click',()=>{if(!paths.length){toast('Er staan geen lijnen op tafel');return}rememberUndo();paths=[];draw();toast('Alle lijnen gewist · gebruik Ongedaan maken om ze terug te zetten')});
+$('undoBtn').addEventListener('click',undo);
+$('clearLinesBtn').addEventListener('click',()=>{if(!paths.length){toast('Er staan geen lijnen op tafel');return}rememberUndo();paths=[];draw();toast('Alle lijnen gewist · gebruik Ongedaan maken om ze terug te zetten')});
 $('resetBtn').addEventListener('click',()=>{if(confirm('Alle ballen en lijnen wissen?')){rememberUndo();balls=[];paths=[];draw();toast('Tafel leeggemaakt')}});
 $('thickness').addEventListener('input',e=>{let v=+e.target.value,labels=['Vol','¾ bal','½ bal','¼ bal','Dun'];$('thickVal').textContent=labels[Math.min(4,Math.round(v/25))]});
 function getPattern(){return{id:activeId||'p'+Date.now(),game,name:$('patternName').value.trim()||'Naamloos patroon',category:$('category').value.trim(),difficulty:$('difficulty').value,force:$('force').value,thickness:+$('thickness').value,height:$('height').value,english:$('english').value,notes:$('notes').value,balls:JSON.parse(JSON.stringify(balls)),paths:JSON.parse(JSON.stringify(paths)),updated:new Date().toISOString()}}
