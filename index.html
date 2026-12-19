@@ -109,7 +109,17 @@ function node(tag,attrs,parent){let n=document.createElementNS(NS,tag);Object.ke
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
 function draw(){
  $('markings').innerHTML='';$('paths').innerHTML='';$('balls').innerHTML='';$('diamonds').innerHTML='';
- if(game==='kader47'||game==='kader71'){\n  // Matchtafel 2,845 x 1,4225 m; de app-tafel heeft dezelfde verhouding.\n  // Kaderlijnen worden vanaf de banden op de reglementaire maat geplaatst.\n  const distance=game==='kader47'?47.3:71.25;\n  const across=distance/142.25;\n  const along=distance/284.5;\n  const xs=game==='kader47'?[1/3,2/3]:[0.5];\n  const ys=game==='kader47'?[along,1-along]:[along,1-along];\n  xs.forEach(f=>node('line',{x1:X+W*f,y1:Y,x2:X+W*f,y2:Y+H,stroke:'#f3ead4','stroke-width':1.7,opacity:.95},$('markings')));\n  ys.forEach(f=>node('line',{x1:X,y1:Y+H*f,x2:X+W,y2:Y+H*f,stroke:'#f3ead4','stroke-width':1.7,opacity:.95},$('markings')));\n }
+ if(game==='kader47'||game==='kader71'){
+  // Matchtafel 2,845 x 1,4225 m; de app-tafel heeft dezelfde verhouding.
+  // Kaderlijnen worden vanaf de banden op de reglementaire maat geplaatst.
+  const distance=game==='kader47'?47.3:71.25;
+  const across=distance/142.25;
+  const along=distance/284.5;
+  const xs=game==='kader47'?[1/3,2/3]:[0.5];
+  const ys=game==='kader47'?[along,1-along]:[along,1-along];
+  xs.forEach(f=>node('line',{x1:X+W*f,y1:Y,x2:X+W*f,y2:Y+H,stroke:'#f3ead4','stroke-width':1.7,opacity:.95},$('markings')));
+  ys.forEach(f=>node('line',{x1:X,y1:Y+H*f,x2:X+W,y2:Y+H*f,stroke:'#f3ead4','stroke-width':1.7,opacity:.95},$('markings')));
+ }
  if(diamondsOn){for(let i=0;i<=8;i++){let y=Y+H*i/8;node('circle',{cx:X-9.5,cy:y,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'));node('circle',{cx:X+W+9.5,cy:y,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'))}for(let i=0;i<=4;i++){let x=X+W*i/4;node('circle',{cx:x,cy:Y-9.5,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'));node('circle',{cx:x,cy:Y+H+9.5,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'))}}
  if($('viewMode').value==='system'){for(let i=0;i<=8;i++){let y=Y+H*i/8;node('text',{x:X-16,y:y+3,'font-size':10,fill:'#fff','text-anchor':'middle'},$('diamonds')).textContent=i;node('text',{x:X+W+16,y:y+3,'font-size':10,fill:'#fff','text-anchor':'middle'},$('diamonds')).textContent=i}}
  paths.forEach((p,i)=>{let pts=p.points||[],d='';if(pts.length){d='M'+pts[0].x+' '+pts[0].y;if(p.mode==='curve'&&pts.length>2){for(let j=1;j<pts.length-1;j++){let mid={x:(pts[j].x+pts[j+1].x)/2,y:(pts[j].y+pts[j+1].y)/2};d+=' Q'+pts[j].x+' '+pts[j].y+' '+mid.x+' '+mid.y}let last=pts[pts.length-1];d+=' L'+last.x+' '+last.y}else if(pts.length>1){let last=pts[pts.length-1];d+=' L'+last.x+' '+last.y}}node('path',{d:d,fill:'none',stroke:'transparent','stroke-width':22,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'stroke','data-path':i},$('paths'));node('path',{d:d,fill:'none',stroke:p.kind==='arrow'?'#f4d36d':'#fff4c9','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':p.kind==='arrow'?'none':'7 5','marker-end':p.kind==='arrow'?'url(#arrowhead)':null,'pointer-events':'none'},$('paths'))});
