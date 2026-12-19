@@ -2,7 +2,7 @@
 <html lang="nl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153b30"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Biljart Trainer 1.0.12</title>
+<title>Biljart Trainer 1.0.13</title>
 <style>
 :root{--green:#153b30;--green2:#215743;--paper:#f3f6f3;--line:#d8e1da;--ink:#17231e;--muted:#66766d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -20,7 +20,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 #updateGate{position:fixed;inset:0;background:rgba(12,28,21,.94);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}#updateGate.show{display:flex}#updateGate .updateCard{max-width:380px;background:#fff;color:#17231e;border-radius:18px;padding:24px}#updateGate h2{font-size:22px;margin:0 0 10px}#updateGate p{color:#53645b}#updateGate button{background:var(--green);color:white;border:0;width:100%;margin-top:12px;font-weight:700}
 @media(max-width:800px){main{grid-template-columns:1fr;padding:6px;gap:8px}button{min-height:44px;font-size:15px}.toolbar{gap:6px}.toolbar button{font-size:14px;padding:9px 8px;flex:1 1 calc(50% - 6px)}.table-wrap{padding:4px;max-width:100%;margin:auto}.table-wrap svg#table{width:100%;height:auto;max-height:none;touch-action:none}.side{display:flex}header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}main>.panel{padding:9px}}
 </style></head><body>
-<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.12</div></header>
+<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.13</div></header>
 <main>
 <section class="panel">
 <h1>Patroon-editor</h1><p class="sub">Kies een spelsoort en plaats de ballen op de matchtafel.</p>
@@ -55,7 +55,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.0.12';
+const APP_VERSION='1.0.13';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
 const svg=$('table');let game='three',tool='select',diamondsOn=true,drag=null,drawing=null,activeId=null;
 let balls=[],paths=[],pathMode='straight',undoStack=[];
@@ -147,7 +147,7 @@ $('thickness').addEventListener('input',e=>{let v=+e.target.value,labels=['Vol',
 function getPattern(){return{id:activeId||'p'+Date.now(),game,name:$('patternName').value.trim()||'Naamloos patroon',category:$('category').value.trim(),difficulty:$('difficulty').value,force:$('force').value,thickness:+$('thickness').value,height:$('height').value,english:$('english').value,notes:$('notes').value,balls:JSON.parse(JSON.stringify(balls)),paths:JSON.parse(JSON.stringify(paths)),updated:new Date().toISOString()}}
 function persist(){try{localStorage.setItem('biljartTrainer.patterns',JSON.stringify(patterns))}catch(e){toast('Opslag vol. Maak een exportback-up.')}}
 function library(){let q=$('search').value.toLowerCase(),items=patterns.filter(p=>(p.name+' '+p.category+' '+p.game).toLowerCase().includes(q));$('count').textContent='('+patterns.length+')';$('library').innerHTML='';if(!items.length){$('library').textContent='Nog geen opgeslagen patronen.';return}items.forEach(p=>{let row=document.createElement('div');row.className='pattern';let info=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small'),buttons=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');b.textContent=p.name;s.textContent=({three:'Driebanden',one:'Bandstoten',kader47:'Kader 47/2',kader71:'Kader 71/2'})[p.game]+' · '+(p.category||'Geen categorie');info.append(b,s);open.textContent='Open';open.onclick=()=>load(p.id);del.textContent='×';del.className='danger';del.onclick=()=>{if(confirm('Patroon verwijderen?')){patterns=patterns.filter(x=>x.id!==p.id);persist();library()}};buttons.append(open,del);row.append(info,buttons);$('library').append(row)})}
-function load(id){let p=patterns.find(x=>x.id===id);if(!p)return;activeId=p.id;$('game').value=p.game;game=p.game;$('patternName').value=p.name;$('category').value=p.category;$('difficulty').value=p.difficulty;$('force').value=p.force;$('thickness').value=p.thickness;$('thickness').dispatchEvent(new Event('input'));$('height').value=p.height;$('english').value=p.english;$('notes').value=p.notes;balls=JSON.parse(JSON.stringify(p.balls||[])).map(b=>({...b,x:b.y,y:b.x}));paths=JSON.parse(JSON.stringify(p.paths||[])).map(path=>({...path,points:(path.points||[]).map(q=>({x:q.y,y:q.x}))}));undoStack=[];$('undoBtn').disabled=true;draw();toast('Patroon geopend (tafel gedraaid)')}
+function load(id){let p=patterns.find(x=>x.id===id);if(!p)return;activeId=p.id;$('game').value=p.game;game=p.game;$('patternName').value=p.name;$('category').value=p.category;$('difficulty').value=p.difficulty;$('force').value=p.force;$('thickness').value=p.thickness;$('thickness').dispatchEvent(new Event('input'));$('height').value=p.height;$('english').value=p.english;$('notes').value=p.notes;balls=JSON.parse(JSON.stringify(p.balls||[]));paths=JSON.parse(JSON.stringify(p.paths||[]));undoStack=[];$('undoBtn').disabled=true;draw();toast('Patroon geopend')}
 $('saveBtn').addEventListener('click',()=>{let p=getPattern(),i=patterns.findIndex(x=>x.id===p.id);if(i<0)patterns.unshift(p);else patterns[i]=p;activeId=p.id;persist();library();toast('Patroon opgeslagen')});
 $('newBtn').addEventListener('click',()=>{activeId=null;$('patternName').value='';$('category').value='';$('notes').value='';balls=[];paths=[];undoStack=[];$('undoBtn').disabled=true;draw();toast('Nieuw patroon gestart')});
 $('search').addEventListener('input',library);
