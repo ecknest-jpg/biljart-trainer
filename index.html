@@ -2,7 +2,7 @@
 <html lang="nl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153b30"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Biljart Trainer 1.0.15</title>
+<title>Biljart Trainer 1.0.16</title>
 <style>
 :root{--green:#153b30;--green2:#215743;--paper:#f3f6f3;--line:#d8e1da;--ink:#17231e;--muted:#66766d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -20,7 +20,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 #updateGate{position:fixed;inset:0;background:rgba(12,28,21,.94);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}#updateGate.show{display:flex}#updateGate .updateCard{max-width:380px;background:#fff;color:#17231e;border-radius:18px;padding:24px}#updateGate h2{font-size:22px;margin:0 0 10px}#updateGate p{color:#53645b}#updateGate button{background:var(--green);color:white;border:0;width:100%;margin-top:12px;font-weight:700}
 @media(max-width:800px){main{grid-template-columns:1fr;padding:6px;gap:8px}button{min-height:44px;font-size:15px}.toolbar{gap:6px}.toolbar button{font-size:14px;padding:9px 8px;flex:1 1 calc(50% - 6px)}.table-wrap{padding:4px;max-width:100%;margin:auto}.table-wrap svg#table{width:100%;height:auto;max-height:none;touch-action:none}.side{display:flex}header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}main>.panel{padding:9px}}
 </style></head><body>
-<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.15</div></header>
+<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.16</div></header>
 <main>
 <section class="panel">
 <h1>Patroon-editor</h1><p class="sub">Kies een spelsoort en plaats de ballen op de matchtafel.</p>
@@ -55,7 +55,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.0.15';
+const APP_VERSION='1.0.16';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
 const svg=$('table');let game='three',tool='select',diamondsOn=true,drag=null,drawing=null,activeId=null;
 let balls=[],paths=[],pathMode='straight',undoStack=[],gridOn=false,activePatternInset=null;
@@ -129,13 +129,20 @@ function draw(){
  if(activePatternInset){
   const z=activePatternInset;
   const g=node('g',{},$('balls'));
-  node('circle',{cx:z.x,cy:z.y,r:z.r,fill:'#f7e7cc',stroke:'#9d8064','stroke-width':1.5},g);
-  node('circle',{cx:z.x,cy:z.y,r:z.r*.72,fill:'none',stroke:'#8c7561','stroke-width':1.2,'stroke-dasharray':'4 4'},g);
-  node('circle',{cx:z.x,cy:z.y,r:z.r*.36,fill:'none',stroke:'#8c7561','stroke-width':1.2},g);
-  node('line',{x1:z.x-z.r*.72,y1:z.y,x2:z.x+z.r*.72,y2:z.y,stroke:'#8c7561','stroke-width':1},g);
-  node('line',{x1:z.x,y1:z.y-z.r*.72,x2:z.x,y2:z.y+z.r*.72,stroke:'#8c7561','stroke-width':1},g);
-  (z.spots||[]).forEach((p,i)=>{node('circle',{cx:z.x+p.x*z.r,cy:z.y+p.y*z.r,r:4.2,fill:'#201b17'},g);if(z.labels&&z.labels[i])node('text',{x:z.x+p.x*z.r+9,y:z.y+p.y*z.r-6,'font-size':9,fill:'#273b34'},g).textContent=z.labels[i]});
-  if(z.zone)node('text',{x:z.x+z.r*.82,y:z.y+z.r*.78,'font-size':8,fill:'#263a33'},g).textContent=z.zone;
+  node('circle',{cx:z.x,cy:z.y,r:z.r,fill:'#f7dfb9',stroke:'#9d8064','stroke-width':1.5},g);
+  // Baldiagram: buitenste ketszone, middencirkel en horizontale/verticale richtassen.
+  node('circle',{cx:z.x,cy:z.y,r:z.r*.72,fill:'none',stroke:'#987d68','stroke-width':1.35,'stroke-dasharray':'5 5'},g);
+  node('circle',{cx:z.x,cy:z.y,r:z.r*.36,fill:'none',stroke:'#987d68','stroke-width':1.35},g);
+  node('line',{x1:z.x-z.r*.72,y1:z.y,x2:z.x+z.r*.72,y2:z.y,stroke:'#987d68','stroke-width':1.2},g);
+  node('line',{x1:z.x,y1:z.y-z.r*.72,x2:z.x,y2:z.y+z.r*.72,stroke:'#987d68','stroke-width':1.2},g);
+  (z.spots||[]).forEach((p,i)=>{
+   const sx=z.x+p.x*z.r,sy=z.y+p.y*z.r,rr=(p.r||.18)*z.r;
+   if(p.guide)node('line',{x1:z.x,y1:z.y,x2:sx,y2:sy,stroke:'#a78a73','stroke-width':.8,'stroke-dasharray':'3 3'},g);
+   node('circle',{cx:sx,cy:sy,r:rr,fill:'none',stroke:'#a78a73','stroke-width':1,'stroke-dasharray':'3 3'},g);
+   node('circle',{cx:sx,cy:sy,r:4.3,fill:'#24180f'},g);
+   if(z.labels&&z.labels[i])node('text',{x:z.x+z.r*.9,y:z.y-z.r*.83+i*20,'font-size':9,'font-weight':600,fill:'#263b35'},g).textContent=z.labels[i];
+  });
+  if(z.zone)node('text',{x:z.x+z.r*.7,y:z.y+z.r*.82,'font-size':8,'font-weight':600,fill:'#263b35'},g).textContent=z.zone;
  }
  balls.forEach(b=>{let g=node('g',{transform:'translate('+b.x+' '+b.y+')','data-ball':b.id},$('balls'));node('circle',{r:15,fill:b.c,stroke:'#555','stroke-width':1.5,'data-ball':b.id},g);node('text',{y:1,'font-size':10,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central',fill:'#333','pointer-events':'none'},g).textContent=b.name});
 }
@@ -163,21 +170,21 @@ function getPattern(){return{id:activeId||'p'+Date.now(),game,name:$('patternNam
 function seedBookExamples(){
  const make=(id,name,paths,inset)=>({id,game:'three',name,chapter:'Basis',subchapter:'Effect/English',gridOn:false,category:'effect english basis',difficulty:'Basis',force:'Normaal',thickness:50,height:'Centrum',english:'Rechts',notes:'Gedigitaliseerd naar het aangeleverde boekvoorbeeld. Grid kan aan of uit worden gezet met de Grid-knop.',balls:[],paths,inset,updated:new Date().toISOString(),readonlyExample:true});
  const examples=[
- make('book-english-01','Effect / English – vier lijnen',[
+ make('book-english-01','Effect – raakpunten 1 t/m 4',[
   {kind:'arrow',mode:'straight',color:'#87366e',points:[{x:365,y:748},{x:31,y:35}]},
   {kind:'arrow',mode:'straight',color:'#e34b4b',points:[{x:365,y:748},{x:112,y:35}]},
   {kind:'arrow',mode:'straight',color:'#e0bd35',points:[{x:365,y:748},{x:201,y:35}]},
   {kind:'arrow',mode:'straight',color:'#f4e8d2',points:[{x:365,y:748},{x:285,y:35}]}
- ],{x:150,y:390,r:108,spots:[{x:.35,y:-.45},{x:.62,y:-.2},{x:.9,y:.05},{x:.98,y:.35}],labels:['1','2','3','4'],zone:'Ketszone / Miscue Zone'}),
- make('book-english-02','Effect / English – afslaglijnen',[
+ ],{x:150,y:390,r:108,spots:[{x:.18,y:-.54,r:.18,guide:true},{x:.40,y:-.36,r:.18,guide:true},{x:.63,y:-.14,r:.18,guide:true},{x:.68,y:.17,r:.18,guide:true}],labels:['Effect 1','Effect 2','Effect 3','Effect 4'],zone:'Ketszone'}),
+ make('book-english-02','Effect – raakpunten 1 t/m 4 (horizontaal)',[
   {kind:'arrow',mode:'straight',color:'#87366e',points:[{x:31,y:748},{x:365,y:625}]},
   {kind:'arrow',mode:'straight',color:'#e34b4b',points:[{x:31,y:748},{x:365,y:655}]},
   {kind:'arrow',mode:'straight',color:'#d8ad2d',points:[{x:31,y:748},{x:365,y:685}]},
   {kind:'arrow',mode:'straight',color:'#f4e8d2',points:[{x:31,y:748},{x:365,y:715}]}
- ],{x:145,y:400,r:105,spots:[{x:.52,y:-.68},{x:.22,y:0},{x:.48,y:0},{x:.78,y:0},{x:.65,y:.68}],labels:['1','2.5','2','3','4'],zone:'Ketszone / Miscue Zone'})
+ ],{x:145,y:400,r:105,spots:[{x:.50,y:-.46,r:.18,guide:true},{x:.20,y:0,r:.18,guide:true},{x:.46,y:0,r:.18,guide:true},{x:.70,y:0,r:.18,guide:true},{x:.55,y:.42,r:.18,guide:true}],labels:['Effect 1','Effect 2,5','Effect 2','Effect 3','Effect 4'],zone:'Ketszone'})
  ];
  let changed=false;
- for(const p of examples){if(!patterns.some(x=>x.id===p.id)){patterns.push(p);changed=true}}
+ for(const p of examples){const i=patterns.findIndex(x=>x.id===p.id);if(i<0){patterns.push(p);changed=true}else{patterns[i]=p;changed=true}}
  if(changed)persist();
 }
 function persist(){try{localStorage.setItem('biljartTrainer.patterns',JSON.stringify(patterns))}catch(e){toast('Opslag vol. Maak een exportback-up.')}}
