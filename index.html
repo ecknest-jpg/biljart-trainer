@@ -2,7 +2,7 @@
 <html lang="nl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153b30"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Biljart Trainer 1.0.16</title>
+<title>Biljart Trainer 1.0.17</title>
 <style>
 :root{--green:#153b30;--green2:#215743;--paper:#f3f6f3;--line:#d8e1da;--ink:#17231e;--muted:#66766d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -20,7 +20,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 #updateGate{position:fixed;inset:0;background:rgba(12,28,21,.94);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}#updateGate.show{display:flex}#updateGate .updateCard{max-width:380px;background:#fff;color:#17231e;border-radius:18px;padding:24px}#updateGate h2{font-size:22px;margin:0 0 10px}#updateGate p{color:#53645b}#updateGate button{background:var(--green);color:white;border:0;width:100%;margin-top:12px;font-weight:700}
 @media(max-width:800px){main{grid-template-columns:1fr;padding:6px;gap:8px}button{min-height:44px;font-size:15px}.toolbar{gap:6px}.toolbar button{font-size:14px;padding:9px 8px;flex:1 1 calc(50% - 6px)}.table-wrap{padding:4px;max-width:100%;margin:auto}.table-wrap svg#table{width:100%;height:auto;max-height:none;touch-action:none}.side{display:flex}header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}main>.panel{padding:9px}}
 </style></head><body>
-<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.16</div></header>
+<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.17</div></header>
 <main>
 <section class="panel">
 <h1>Patroon-editor</h1><p class="sub">Kies een spelsoort en plaats de ballen op de matchtafel.</p>
@@ -29,7 +29,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <button data-tool="select" class="active">↖ Verplaatsen</button><button data-tool="place">＋ Bal plaatsen</button><button data-tool="line">／ Looplijn</button><button data-tool="arrow">➤ Pijl</button><button data-tool="erase">⌫ Wissen</button><button id="pathModeBtn">Lijnvorm: Recht</button>
 <button id="diamondsBtn" class="active">◇ Diamonds aan</button><button id="gridBtn">▦ Grid uit</button><button id="undoBtn" disabled>↶ Ongedaan maken</button><button id="clearLinesBtn">Lijnen wissen</button><button id="resetBtn">Alles leeg</button>
 </div>
-<div class="actions" style="justify-content:space-between"><button id="prevPattern">← Vorige</button><b id="patternPosition">Nieuw patroon</b><button id="nextPattern">Volgende →</button></div><div class="table-wrap" id="tableWrap"><svg id="table" viewBox="0 0 400 800" aria-label="Biljarttafel bovenaanzicht">
+<div class="actions" style="justify-content:space-between"><button id="prevPattern">← Vorige</button><b id="patternPosition">Nieuw patroon</b><button id="nextPattern">Volgende →</button></div><div class="table-wrap" id="tableWrap"><div class="zoom-controls"><button type="button" id="zoomOut" aria-label="Uitzoomen">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn" aria-label="Inzoomen">＋</button><button type="button" id="zoomReset" aria-label="Zoom herstellen">↺</button></div><svg id="table" viewBox="0 0 400 800" aria-label="Biljarttafel bovenaanzicht">
 <defs><pattern id="cloth" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#176044"/><path d="M0 3H12M0 9H12" stroke="#fff" opacity=".025"/></pattern><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f4d36d"/></marker></defs>
 <rect x="3" y="3" width="394" height="794" rx="3" fill="#765638"/><rect x="22" y="22" width="356" height="756" fill="url(#cloth)" stroke="#ead8b4" stroke-width="3"/>
 <g id="markings"></g><g id="paths"></g><g id="balls"></g><g id="diamonds"></g>
@@ -55,7 +55,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.0.16';
+const APP_VERSION='1.0.17';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
 const svg=$('table');let game='three',tool='select',diamondsOn=true,drag=null,drawing=null,activeId=null;
 let balls=[],paths=[],pathMode='straight',undoStack=[],gridOn=false,activePatternInset=null;
@@ -140,9 +140,9 @@ function draw(){
    if(p.guide)node('line',{x1:z.x,y1:z.y,x2:sx,y2:sy,stroke:'#a78a73','stroke-width':.8,'stroke-dasharray':'3 3'},g);
    node('circle',{cx:sx,cy:sy,r:rr,fill:'none',stroke:'#a78a73','stroke-width':1,'stroke-dasharray':'3 3'},g);
    node('circle',{cx:sx,cy:sy,r:4.3,fill:'#24180f'},g);
-   if(z.labels&&z.labels[i])node('text',{x:z.x+z.r*.9,y:z.y-z.r*.83+i*20,'font-size':9,'font-weight':600,fill:'#263b35'},g).textContent=z.labels[i];
+   if(z.labels&&z.labels[i])node('text',{x:z.x+z.r*.9,y:z.y-z.r*.83+i*20,'font-size':12,'font-weight':700,fill:'#263b35','paint-order':'stroke','stroke':'#f7dfb9','stroke-width':3},g).textContent=z.labels[i];
   });
-  if(z.zone)node('text',{x:z.x+z.r*.7,y:z.y+z.r*.82,'font-size':8,'font-weight':600,fill:'#263b35'},g).textContent=z.zone;
+  if(z.zone)node('text',{x:z.x+z.r*.7,y:z.y+z.r*.82,'font-size':11,'font-weight':700,fill:'#263b35','paint-order':'stroke','stroke':'#f7dfb9','stroke-width':3},g).textContent=z.zone;
  }
  balls.forEach(b=>{let g=node('g',{transform:'translate('+b.x+' '+b.y+')','data-ball':b.id},$('balls'));node('circle',{r:15,fill:b.c,stroke:'#555','stroke-width':1.5,'data-ball':b.id},g);node('text',{y:1,'font-size':10,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central',fill:'#333','pointer-events':'none'},g).textContent=b.name});
 }
@@ -153,7 +153,20 @@ function moveTo(p){if(drag){drag.x=p.x;drag.y=p.y;draw()}else if(drawing){let la
 function finish(){if(drawing){if(drawing.points.length>1){rememberUndo();paths.push(drawing)}drawing=null;draw()}drag=null}
 // Pointer Events: werkt voor aanraken, Apple Pencil en muis in Safari en desktop.
 let activePointer=null;
-svg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();activePointer=e.pointerId;try{svg.setPointerCapture(e.pointerId)}catch(err){}startAt(pointFromClient(e.clientX,e.clientY),e.target)});
+let zoomScale=1,zoomX=0,zoomY=0,pinchStart=null,pinchMode=false;
+function applyZoom(){svg.style.transform='translate('+zoomX+'px,'+zoomY+'px) scale('+zoomScale+')';$('zoomLabel').textContent=Math.round(zoomScale*100)+'%'}
+function setZoom(next,cx,cy){next=Math.max(1,Math.min(4,next));const ratio=next/zoomScale;zoomX=cx-(cx-zoomX)*ratio;zoomY=cy-(cy-zoomY)*ratio;zoomScale=next;const w=tableWrap.clientWidth-8,h=tableWrap.clientHeight-8;zoomX=Math.min(0,Math.max(w*(1-zoomScale),zoomX));zoomY=Math.min(0,Math.max(h*(1-zoomScale),zoomY));applyZoom()}
+function resetZoom(){zoomScale=1;zoomX=0;zoomY=0;applyZoom()}
+function touchDistance(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+function touchMid(a,b){const r=tableWrap.getBoundingClientRect();return{x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top}}
+tableWrap.addEventListener('touchstart',e=>{if(e.touches.length>=2){e.preventDefault();pinchMode=true;activePointer=null;finish();const a=e.touches[0],b=e.touches[1];pinchStart={distance:touchDistance(a,b),scale:zoomScale,x:zoomX,y:zoomY,mid:touchMid(a,b)};}},{passive:false});
+tableWrap.addEventListener('touchmove',e=>{if(!pinchMode||e.touches.length<2)return;e.preventDefault();const a=e.touches[0],b=e.touches[1],mid=touchMid(a,b),dist=touchDistance(a,b),next=Math.max(1,Math.min(4,pinchStart.scale*dist/pinchStart.distance)),ratio=next/pinchStart.scale;zoomX=mid.x-(pinchStart.mid.x-pinchStart.x)*ratio;zoomY=mid.y-(pinchStart.mid.y-pinchStart.y)*ratio;zoomScale=next;const w=tableWrap.clientWidth-8,h=tableWrap.clientHeight-8;zoomX=Math.min(0,Math.max(w*(1-zoomScale),zoomX));zoomY=Math.min(0,Math.max(h*(1-zoomScale),zoomY));applyZoom();},{passive:false});
+tableWrap.addEventListener('touchend',e=>{if(e.touches.length<2){pinchMode=false;pinchStart=null;}},{passive:false});
+tableWrap.addEventListener('touchcancel',()=>{pinchMode=false;pinchStart=null;});
+$('zoomIn').addEventListener('click',()=>setZoom(zoomScale+0.35,tableWrap.clientWidth/2,tableWrap.clientHeight/2));
+$('zoomOut').addEventListener('click',()=>setZoom(zoomScale-0.35,tableWrap.clientWidth/2,tableWrap.clientHeight/2));
+$('zoomReset').addEventListener('click',resetZoom);
+svg.addEventListener('pointerdown',e=>{if(pinchMode)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();activePointer=e.pointerId;try{svg.setPointerCapture(e.pointerId)}catch(err){}startAt(pointFromClient(e.clientX,e.clientY),e.target)});
 svg.addEventListener('pointermove',e=>{if(activePointer!==e.pointerId)return;e.preventDefault();if(drag||drawing)moveTo(pointFromClient(e.clientX,e.clientY))});
 function endPointer(e){if(activePointer!==e.pointerId)return;activePointer=null;finish()}
 svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);svg.addEventListener('lostpointercapture',()=>{if(activePointer!==null){activePointer=null;finish()}});
