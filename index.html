@@ -2,7 +2,7 @@
 <html lang="nl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153b30"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Biljart Trainer 1.0.17</title>
+<title>Biljart Trainer 1.0.18</title>
 <style>
 :root{--green:#153b30;--green2:#215743;--paper:#f3f6f3;--line:#d8e1da;--ink:#17231e;--muted:#66766d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -14,13 +14,14 @@ button,select,input,textarea{font:inherit}button{border:1px solid var(--line);ba
 select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.toolbar button{font-size:14px;padding:9px}
 .table-wrap{background:#785b3d;padding:11px;border-radius:12px;touch-action:none}svg#table{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.zoom-controls{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;margin-bottom:6px;background:#785b3d;border-radius:9px}.zoom-controls button{width:48px;min-height:44px;padding:0;font-size:22px;font-weight:700;line-height:1}.zoom-controls button:disabled{opacity:.45;cursor:default}.zoom-controls span{min-width:58px;text-align:center;color:#fff;font-weight:700}
 .side{display:flex;flex-direction:column;gap:12px}.hint{background:#eff5f0;padding:9px;border-radius:9px;color:#40534a;font-size:13px;margin-top:9px}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}.pattern{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px;margin-top:7px}.pattern small{display:block;color:var(--muted)}.danger{color:#a22}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17231e;color:white;padding:10px 15px;border-radius:22px;opacity:0;pointer-events:none;transition:.2s;z-index:10}#toast.show{opacity:1}
 #updateGate{position:fixed;inset:0;background:rgba(12,28,21,.94);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}#updateGate.show{display:flex}#updateGate .updateCard{max-width:380px;background:#fff;color:#17231e;border-radius:18px;padding:24px}#updateGate h2{font-size:22px;margin:0 0 10px}#updateGate p{color:#53645b}#updateGate button{background:var(--green);color:white;border:0;width:100%;margin-top:12px;font-weight:700}
 @media(max-width:800px){main{grid-template-columns:1fr;padding:6px;gap:8px}button{min-height:44px;font-size:15px}.toolbar{gap:6px}.toolbar button{font-size:14px;padding:9px 8px;flex:1 1 calc(50% - 6px)}.table-wrap{padding:4px;max-width:100%;margin:auto}.table-wrap svg#table{width:100%;height:auto;max-height:none;touch-action:none}.side{display:flex}header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}main>.panel{padding:9px}}
 </style></head><body>
-<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.17</div></header>
+<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.18</div></header>
 <main>
 <section class="panel">
 <h1>Patroon-editor</h1><p class="sub">Kies een spelsoort en plaats de ballen op de matchtafel.</p>
@@ -34,7 +35,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <rect x="3" y="3" width="394" height="794" rx="3" fill="#765638"/><rect x="22" y="22" width="356" height="756" fill="url(#cloth)" stroke="#ead8b4" stroke-width="3"/>
 <g id="markings"></g><g id="paths"></g><g id="balls"></g><g id="diamonds"></g>
 </svg></div>
-<div class="hint"><b>Bediening:</b> kies <b>＋ Bal plaatsen</b> en tik op de gewenste plek. De app plaatst achtereenvolgens wit, geel en rood. Kies daarna <b>↖ Verplaatsen</b> om een bal te slepen. Voor lijnen kies je <b>Looplijn</b> of <b>Pijl</b> en sleep je over de tafel. Met <b>Wissen</b> tik je een bal of lijn aan. <b>Een nieuw patroon begint met een lege tafel.</b></div>
+<div class="hint"><b>Bediening:</b> kies <b>＋ Bal plaatsen</b> en tik op de gewenste plek. De app plaatst achtereenvolgens wit, geel en rood. Kies daarna <b>↖ Verplaatsen</b> om een bal te slepen. Voor lijnen kies je <b>Looplijn</b> of <b>Pijl</b> en sleep je over de tafel. Met <b>Wissen</b> tik je een bal of lijn aan. <b>Zoomen</b> doe je met twee vingers of met de knoppen − en ＋ boven de tafel. Ingezoomd verschuif je de tafel met twee vingers, of met <b>↖ Verplaatsen</b> door naast een bal te slepen. <b>Een nieuw patroon begint met een lege tafel.</b></div>
 </section>
 <aside class="side">
 <section class="panel">
@@ -55,7 +56,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.0.17';
+const APP_VERSION='1.0.18';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
 const svg=$('table');let game='three',tool='select',diamondsOn=true,drag=null,drawing=null,activeId=null;
 let balls=[],paths=[],pathMode='straight',undoStack=[],gridOn=false,activePatternInset=null;
@@ -63,7 +64,22 @@ let balls=[],paths=[],pathMode='straight',undoStack=[],gridOn=false,activePatter
 function rememberUndo(){undoStack.push({balls:JSON.parse(JSON.stringify(balls)),paths:JSON.parse(JSON.stringify(paths))});if(undoStack.length>60)undoStack.shift();$('undoBtn').disabled=false}
 function undo(){if(!undoStack.length){toast('Niets om ongedaan te maken');return}const state=undoStack.pop();balls=state.balls;paths=state.paths;draw();$('undoBtn').disabled=!undoStack.length;toast('Laatste wijziging ongedaan gemaakt')}
 
-let patterns=[];try{patterns=JSON.parse(localStorage.getItem('biljartTrainer.patterns')||'[]')}catch(e){patterns=[]}
+// Opslag. Regel: wat al is opgeslagen wordt nooit stilzwijgend overschreven of weggegooid.
+const STORE='biljartTrainer.patterns',SEEDED='biljartTrainer.seededExamples';
+let storageBlocked=false,memoryAhead=false,storageWarning='';
+function readStored(){
+ let raw=null;
+ try{raw=localStorage.getItem(STORE)}catch(e){storageBlocked=true;storageWarning='De browser geeft geen toegang tot de opslag. Patronen kunnen niet worden bewaard.';return[]}
+ if(raw===null)return[];
+ try{const data=JSON.parse(raw);if(Array.isArray(data))return data}catch(e){}
+ // Onleesbare gegevens eerst veiligstellen; lukt dat niet, dan schrijven we er niet overheen.
+ try{localStorage.setItem(STORE+'.beschadigd.'+Date.now(),raw);localStorage.removeItem(STORE);storageWarning='De opgeslagen patronen waren onleesbaar. Er is een kopie van de gegevens bewaard in deze browser.'}
+ catch(e){storageBlocked=true;storageWarning='De opgeslagen patronen zijn onleesbaar. Ze blijven ongewijzigd staan; opslaan is uitgeschakeld.'}
+ return[];
+}
+let patterns=readStored();
+// Neem eerst over wat een ander tabblad intussen heeft opgeslagen, zodat dat niet verloren gaat.
+function syncFromStorage(){if(!storageBlocked&&!memoryAhead)patterns=readStored()}
 
 
 async function checkForUpdate(force=false){
@@ -108,7 +124,7 @@ async function checkForUpdate(force=false){
 }
 
 function node(tag,attrs,parent){let n=document.createElementNS(NS,tag);Object.keys(attrs||{}).forEach(k=>{if(attrs[k]!==null&&attrs[k]!==undefined)n.setAttribute(k,attrs[k])});(parent||svg).appendChild(n);return n}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+let toastTimer=0;function toast(t,ms=1800){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),ms)}
 function draw(){
  $('markings').innerHTML='';$('paths').innerHTML='';$('balls').innerHTML='';$('diamonds').innerHTML='';
  if(game==='kader47'||game==='kader71'){
@@ -125,7 +141,7 @@ function draw(){
  if(game==='three'&&gridOn){for(let i=1;i<4;i++){node('line',{x1:X+W*i/4,y1:Y,x2:X+W*i/4,y2:Y+H,stroke:'#e8eee8','stroke-width':1,opacity:.55,'stroke-dasharray':'4 5'},$('markings'))}for(let i=1;i<8;i++){node('line',{x1:X,y1:Y+H*i/8,x2:X+W,y2:Y+H*i/8,stroke:'#e8eee8','stroke-width':1,opacity:.55,'stroke-dasharray':'4 5'},$('markings'))}}
  if(diamondsOn){for(let i=0;i<=8;i++){let y=Y+H*i/8;node('circle',{cx:X-9.5,cy:y,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'));node('circle',{cx:X+W+9.5,cy:y,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'))}for(let i=0;i<=4;i++){let x=X+W*i/4;node('circle',{cx:x,cy:Y-9.5,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'));node('circle',{cx:x,cy:Y+H+9.5,r:7,fill:'#f5e6c8',stroke:'#3d3024','stroke-width':1.5},$('diamonds'))}}
  if($('viewMode').value==='system'){for(let i=0;i<=8;i++){let y=Y+H*i/8;node('text',{x:X-16,y:y+3,'font-size':10,fill:'#fff','text-anchor':'middle'},$('diamonds')).textContent=i;node('text',{x:X+W+16,y:y+3,'font-size':10,fill:'#fff','text-anchor':'middle'},$('diamonds')).textContent=i}}
- paths.forEach((p,i)=>{let pts=p.points||[],d='';if(pts.length){d='M'+pts[0].x+' '+pts[0].y;if(p.mode==='curve'&&pts.length>2){for(let j=1;j<pts.length-1;j++){let mid={x:(pts[j].x+pts[j+1].x)/2,y:(pts[j].y+pts[j+1].y)/2};d+=' Q'+pts[j].x+' '+pts[j].y+' '+mid.x+' '+mid.y}let last=pts[pts.length-1];d+=' L'+last.x+' '+last.y}else if(pts.length>1){let last=pts[pts.length-1];d+=' L'+last.x+' '+last.y}}node('path',{d:d,fill:'none',stroke:'transparent','stroke-width':22,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'stroke','data-path':i},$('paths'));node('path',{d:d,fill:'none',stroke:p.color||(p.kind==='arrow'?'#f4d36d':'#fff4c9'),'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':p.kind==='arrow'?'none':'7 5','marker-end':p.kind==='arrow'?'url(#arrowhead)':null,'pointer-events':'none'},$('paths'))});
+ paths.concat(drawing||[]).forEach((p,i)=>{let pts=p.points||[],d='';if(pts.length){d='M'+pts[0].x+' '+pts[0].y;if(p.mode==='curve'&&pts.length>2){for(let j=1;j<pts.length-1;j++){let mid={x:(pts[j].x+pts[j+1].x)/2,y:(pts[j].y+pts[j+1].y)/2};d+=' Q'+pts[j].x+' '+pts[j].y+' '+mid.x+' '+mid.y}let last=pts[pts.length-1];d+=' L'+last.x+' '+last.y}else if(pts.length>1){let last=pts[pts.length-1];d+=' L'+last.x+' '+last.y}}node('path',{d:d,fill:'none',stroke:'transparent','stroke-width':22,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'stroke','data-path':i},$('paths'));node('path',{d:d,fill:'none',stroke:p.color||(p.kind==='arrow'?'#f4d36d':'#fff4c9'),'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':p.kind==='arrow'?'none':'7 5','marker-end':p.kind==='arrow'?'url(#arrowhead)':null,'pointer-events':'none'},$('paths'))});
  if(activePatternInset){
   const z=activePatternInset;
   const g=node('g',{},$('balls'));
@@ -146,30 +162,77 @@ function draw(){
  }
  balls.forEach(b=>{let g=node('g',{transform:'translate('+b.x+' '+b.y+')','data-ball':b.id},$('balls'));node('circle',{r:15,fill:b.c,stroke:'#555','stroke-width':1.5,'data-ball':b.id},g);node('text',{y:1,'font-size':10,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central',fill:'#333','pointer-events':'none'},g).textContent=b.name});
 }
-function pointFromClient(clientX,clientY){const r=svg.getBoundingClientRect();const q={x:(clientX-r.left)*400/r.width,y:(clientY-r.top)*800/r.height};return{x:Math.max(X+15,Math.min(X+W-15,q.x)),y:Math.max(Y+15,Math.min(Y+H-15,q.y))}}
+function pointFromClient(clientX,clientY){const r=svg.getBoundingClientRect();const q={x:viewX+(clientX-r.left)*400/zoom/r.width,y:viewY+(clientY-r.top)*800/zoom/r.height};return clampToTable(q.x,q.y)}
+function clampToTable(x,y){return{x:Math.max(X+15,Math.min(X+W-15,x)),y:Math.max(Y+15,Math.min(Y+H-15,y))}}
 function ballAt(p){for(let i=balls.length-1;i>=0;i--)if(Math.hypot(balls[i].x-p.x,balls[i].y-p.y)<25)return balls[i];return null}
-function startAt(p,target){let b=ballAt(p);if(tool==='select'){if(b){rememberUndo();drag=b}return}if(tool==='place'){if(b){toast('Tik op een lege plek');return}if(balls.length>=3){toast('Er staan al drie ballen. Kies Wissen om een bal te verwijderen.');return}let next=[{id:'white',c:'#f5f3e8',name:'Wit'},{id:'yellow',c:'#e6c92c',name:'Geel'},{id:'red',c:'#d52d2d',name:'Rood'}].find(z=>!balls.some(v=>v.id===z.id));rememberUndo();balls.push({...next,x:p.x,y:p.y});draw();toast(next.name+' geplaatst ('+balls.length+'/3)');return}if(tool==='erase'){if(b){rememberUndo();balls=balls.filter(z=>z.id!==b.id);draw();toast('Bal verwijderd');return}let pathEl=target&&target.closest?target.closest('[data-path]'):null;if(pathEl){rememberUndo();paths.splice(Number(pathEl.getAttribute('data-path')),1);draw();toast('Lijn verwijderd')}return}if(tool==='line'||tool==='arrow')drawing={kind:tool,mode:pathMode,points:[p]}}
-function moveTo(p){if(drag){drag.x=p.x;drag.y=p.y;draw()}else if(drawing){let last=drawing.points[drawing.points.length-1];if(drawing.mode==='straight'){if(Math.hypot(drawing.points[0].x-p.x,drawing.points[0].y-p.y)>2){if(drawing.points.length===1)drawing.points.push(p);else drawing.points[1]=p;draw()}}else if(Math.hypot(last.x-p.x,last.y-p.y)>3){drawing.points.push(p);draw()}}}
+function startAt(p,target){let b=ballAt(p);if(tool==='select'){if(b)drag={ball:b,dx:b.x-p.x,dy:b.y-p.y,moved:false};return}if(tool==='place'){if(b){toast('Tik op een lege plek');return}if(balls.length>=3){toast('Er staan al drie ballen. Kies Wissen om een bal te verwijderen.');return}let next=[{id:'white',c:'#f5f3e8',name:'Wit'},{id:'yellow',c:'#e6c92c',name:'Geel'},{id:'red',c:'#d52d2d',name:'Rood'}].find(z=>!balls.some(v=>v.id===z.id));rememberUndo();balls.push({...next,x:p.x,y:p.y});draw();toast(next.name+' geplaatst ('+balls.length+'/3)');return}if(tool==='erase'){if(b){rememberUndo();balls=balls.filter(z=>z.id!==b.id);draw();toast('Bal verwijderd');return}let pathEl=target&&target.closest?target.closest('[data-path]'):null;if(pathEl){rememberUndo();paths.splice(Number(pathEl.getAttribute('data-path')),1);draw();toast('Lijn verwijderd')}return}if(tool==='line'||tool==='arrow')drawing={kind:tool,mode:pathMode,points:[p]}}
+function moveTo(p){if(drag){if(!drag.moved){rememberUndo();drag.moved=true}const q=clampToTable(p.x+drag.dx,p.y+drag.dy);drag.ball.x=q.x;drag.ball.y=q.y;draw()}else if(drawing){let last=drawing.points[drawing.points.length-1];if(drawing.mode==='straight'){if(Math.hypot(drawing.points[0].x-p.x,drawing.points[0].y-p.y)>2){if(drawing.points.length===1)drawing.points.push(p);else drawing.points[1]=p;draw()}}else if(Math.hypot(last.x-p.x,last.y-p.y)>3){drawing.points.push(p);draw()}}}
 function finish(){if(drawing){if(drawing.points.length>1){rememberUndo();paths.push(drawing)}drawing=null;draw()}drag=null}
+// Zoom: alleen het zichtbare venster (viewBox) verandert. De tafel blijft altijd 400 x 800,
+// dus opgeslagen posities zijn onafhankelijk van de zoomstand.
+const MAX_ZOOM=4;
+let zoom=1,viewX=0,viewY=0;
+function setView(next,x,y){
+ zoom=Math.max(1,Math.min(MAX_ZOOM,next));const w=400/zoom,h=800/zoom;
+ viewX=Math.max(0,Math.min(400-w,x));viewY=Math.max(0,Math.min(800-h,y));
+ svg.setAttribute('viewBox',viewX+' '+viewY+' '+w+' '+h);
+ $('zoomLabel').textContent=Math.round(zoom*100)+'%';
+ $('zoomOut').disabled=$('zoomReset').disabled=zoom<=1;$('zoomIn').disabled=zoom>=MAX_ZOOM;
+}
+function viewFraction(clientX,clientY){const r=svg.getBoundingClientRect();return{x:(clientX-r.left)/r.width,y:(clientY-r.top)/r.height}}
+function tablePoint(f){return{x:viewX+f.x*400/zoom,y:viewY+f.y*800/zoom}}
+// Zet tafelpunt p op schermpositie f (fractie van het venster) bij de gevraagde zoom.
+function showPointAt(p,f,next){next=Math.max(1,Math.min(MAX_ZOOM,next));setView(next,p.x-f.x*400/next,p.y-f.y*800/next)}
+function zoomAt(clientX,clientY,next){const f=viewFraction(clientX,clientY);showPointAt(tablePoint(f),f,next)}
+function zoomStep(d){const r=svg.getBoundingClientRect();zoomAt(r.left+r.width/2,(Math.max(r.top,0)+Math.min(r.bottom,innerHeight))/2,zoom+d)}
+$('zoomIn').addEventListener('click',()=>zoomStep(.5));
+$('zoomOut').addEventListener('click',()=>zoomStep(-.5));
+$('zoomReset').addEventListener('click',()=>setView(1,0,0));
+svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomAt(e.clientX,e.clientY,zoom*Math.exp(-Math.max(-50,Math.min(50,e.deltaY))*.01))},{passive:false});
+
 // Pointer Events: werkt voor aanraken, Apple Pencil en muis in Safari en desktop.
-let activePointer=null;
-let zoomScale=1,zoomX=0,zoomY=0,pinchStart=null,pinchMode=false;
-function applyZoom(){svg.style.transform='translate('+zoomX+'px,'+zoomY+'px) scale('+zoomScale+')';$('zoomLabel').textContent=Math.round(zoomScale*100)+'%'}
-function setZoom(next,cx,cy){next=Math.max(1,Math.min(4,next));const ratio=next/zoomScale;zoomX=cx-(cx-zoomX)*ratio;zoomY=cy-(cy-zoomY)*ratio;zoomScale=next;const w=tableWrap.clientWidth-8,h=tableWrap.clientHeight-8;zoomX=Math.min(0,Math.max(w*(1-zoomScale),zoomX));zoomY=Math.min(0,Math.max(h*(1-zoomScale),zoomY));applyZoom()}
-function resetZoom(){zoomScale=1;zoomX=0;zoomY=0;applyZoom()}
-function touchDistance(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
-function touchMid(a,b){const r=tableWrap.getBoundingClientRect();return{x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top}}
-tableWrap.addEventListener('touchstart',e=>{if(e.touches.length>=2){e.preventDefault();pinchMode=true;activePointer=null;finish();const a=e.touches[0],b=e.touches[1];pinchStart={distance:touchDistance(a,b),scale:zoomScale,x:zoomX,y:zoomY,mid:touchMid(a,b)};}},{passive:false});
-tableWrap.addEventListener('touchmove',e=>{if(!pinchMode||e.touches.length<2)return;e.preventDefault();const a=e.touches[0],b=e.touches[1],mid=touchMid(a,b),dist=touchDistance(a,b),next=Math.max(1,Math.min(4,pinchStart.scale*dist/pinchStart.distance)),ratio=next/pinchStart.scale;zoomX=mid.x-(pinchStart.mid.x-pinchStart.x)*ratio;zoomY=mid.y-(pinchStart.mid.y-pinchStart.y)*ratio;zoomScale=next;const w=tableWrap.clientWidth-8,h=tableWrap.clientHeight-8;zoomX=Math.min(0,Math.max(w*(1-zoomScale),zoomX));zoomY=Math.min(0,Math.max(h*(1-zoomScale),zoomY));applyZoom();},{passive:false});
-tableWrap.addEventListener('touchend',e=>{if(e.touches.length<2){pinchMode=false;pinchStart=null;}},{passive:false});
-tableWrap.addEventListener('touchcancel',()=>{pinchMode=false;pinchStart=null;});
-$('zoomIn').addEventListener('click',()=>setZoom(zoomScale+0.35,tableWrap.clientWidth/2,tableWrap.clientHeight/2));
-$('zoomOut').addEventListener('click',()=>setZoom(zoomScale-0.35,tableWrap.clientWidth/2,tableWrap.clientHeight/2));
-$('zoomReset').addEventListener('click',resetZoom);
-svg.addEventListener('pointerdown',e=>{if(pinchMode)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();activePointer=e.pointerId;try{svg.setPointerCapture(e.pointerId)}catch(err){}startAt(pointFromClient(e.clientX,e.clientY),e.target)});
-svg.addEventListener('pointermove',e=>{if(activePointer!==e.pointerId)return;e.preventDefault();if(drag||drawing)moveTo(pointFromClient(e.clientX,e.clientY))});
-function endPointer(e){if(activePointer!==e.pointerId)return;activePointer=null;finish()}
-svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);svg.addEventListener('lostpointercapture',()=>{if(activePointer!==null){activePointer=null;finish()}});
+// Eén vinger bedient het gereedschap; twee vingers zoomen en schuiven.
+let active=null,pinch=null;const touches=new Map();
+function beginGesture(e){
+ active={id:e.pointerId,type:e.pointerType,x:e.clientX,y:e.clientY,balls:JSON.stringify(balls),paths:JSON.stringify(paths),undo:undoStack.slice(),pan:null,swipe:false};
+ startAt(pointFromClient(e.clientX,e.clientY),e.target);
+ if(tool==='select'&&!drag){if(zoom>1)active.pan=tablePoint(viewFraction(e.clientX,e.clientY));else active.swipe=e.pointerType==='touch'}
+}
+// Draait terug wat de eerste vinger deed toen bleek dat het een zoombeweging was.
+function cancelGesture(){if(!active)return;balls=JSON.parse(active.balls);paths=JSON.parse(active.paths);undoStack=active.undo;$('undoBtn').disabled=!undoStack.length;drag=drawing=active=null;$('toast').classList.remove('show');draw()}
+function pinchPoints(){const [a,b]=[...touches.values()];return{mid:viewFraction((a.x+b.x)/2,(a.y+b.y)/2),dist:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}}
+svg.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ e.preventDefault();
+ if(e.pointerType==='touch'){
+  if(active&&active.type!=='touch')return;
+  if(e.isPrimary){touches.clear();pinch=null}
+  if(touches.size>=2)return;
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ }else{cancelGesture();touches.clear();pinch=null}
+ try{svg.setPointerCapture(e.pointerId)}catch(err){}
+ if(touches.size===2){cancelGesture();const s=pinchPoints();pinch={point:tablePoint(s.mid),dist:s.dist,zoom};return}
+ if(!pinch)beginGesture(e);
+});
+svg.addEventListener('pointermove',e=>{
+ const t=touches.get(e.pointerId);if(t){t.x=e.clientX;t.y=e.clientY}
+ if(pinch){if(t&&touches.size===2){const s=pinchPoints();showPointAt(pinch.point,s.mid,pinch.zoom*s.dist/pinch.dist)}return}
+ if(!active||active.id!==e.pointerId)return;
+ e.preventDefault();
+ if(active.pan)showPointAt(active.pan,viewFraction(e.clientX,e.clientY),zoom);
+ else if(drag||drawing)moveTo(pointFromClient(e.clientX,e.clientY));
+});
+function endPointer(e){
+ touches.delete(e.pointerId);
+ // Na het zoomen doet de vinger die blijft liggen niets, tot alle vingers los zijn.
+ if(pinch){if(!touches.size)pinch=null;return}
+ if(!active||active.id!==e.pointerId)return;
+ const g=active;active=null;finish();
+ const dx=e.clientX-g.x,dy=e.clientY-g.y;
+ if(g.swipe&&e.type==='pointerup'&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy))browse(dx<0?1:-1);
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>svg.addEventListener(t,endPointer));
+svg.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 $('tools').querySelectorAll('[data-tool]').forEach(btn=>btn.addEventListener('click',()=>{tool=btn.dataset.tool;$('tools').querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===btn));toast('Gereedschap: '+btn.textContent)}));
 $('game').addEventListener('change',()=>{game=$('game').value;draw()});$('viewMode').addEventListener('change',()=>draw());
 $('diamondsBtn').addEventListener('click',()=>{diamondsOn=!diamondsOn;$('diamondsBtn').textContent=diamondsOn?'◇ Diamonds aan':'◇ Diamonds uit';$('diamondsBtn').classList.toggle('active',diamondsOn);draw()});
@@ -179,6 +242,11 @@ $('clearLinesBtn').addEventListener('click',()=>{if(!paths.length){toast('Er sta
 $('resetBtn').addEventListener('click',()=>{if(confirm('Alle ballen en lijnen wissen?')){rememberUndo();balls=[];paths=[];draw();toast('Tafel leeggemaakt')}});
 $('thickness').addEventListener('input',e=>{let v=+e.target.value,labels=['Vol','¾ bal','½ bal','¼ bal','Dun'];$('thickVal').textContent=labels[Math.min(4,Math.round(v/25))]});
 function getPattern(){return{id:activeId||'p'+Date.now(),game,name:$('patternName').value.trim()||'Naamloos patroon',chapter:$('chapter').value,subchapter:$('subchapter').value.trim(),gridOn,category:$('category').value.trim(),difficulty:$('difficulty').value,force:$('force').value,thickness:+$('thickness').value,height:$('height').value,english:$('english').value,notes:$('notes').value,balls:JSON.parse(JSON.stringify(balls)),paths:JSON.parse(JSON.stringify(paths)),inset:activePatternInset?JSON.parse(JSON.stringify(activePatternInset)):null,updated:new Date().toISOString()}}
+
+// Niet-opgeslagen werk: spelsoort, hoofdstuk en grid tellen niet mee, want daarmee blader je ook.
+let savedState='';
+function editState(){const {id,updated,game,chapter,gridOn,...rest}=getPattern();return JSON.stringify(rest)}
+function mayLeave(){return editState()===savedState||confirm('Dit patroon heeft wijzigingen die nog niet zijn opgeslagen. Toch doorgaan en de wijzigingen weggooien?')}
 
 function seedBookExamples(){
  const make=(id,name,paths,inset)=>({id,game:'three',name,chapter:'Basis',subchapter:'Effect/English',gridOn:false,category:'effect english basis',difficulty:'Basis',force:'Normaal',thickness:50,height:'Centrum',english:'Rechts',notes:'Gedigitaliseerd naar het aangeleverde boekvoorbeeld. Grid kan aan of uit worden gezet met de Grid-knop.',balls:[],paths,inset,updated:new Date().toISOString(),readonlyExample:true});
@@ -196,21 +264,30 @@ function seedBookExamples(){
   {kind:'arrow',mode:'straight',color:'#f4e8d2',points:[{x:31,y:748},{x:365,y:715}]}
  ],{x:145,y:400,r:105,spots:[{x:.50,y:-.46,r:.18,guide:true},{x:.20,y:0,r:.18,guide:true},{x:.46,y:0,r:.18,guide:true},{x:.70,y:0,r:.18,guide:true},{x:.55,y:.42,r:.18,guide:true}],labels:['Effect 1','Effect 2,5','Effect 2','Effect 3','Effect 4'],zone:'Ketszone'})
  ];
- let changed=false;
- for(const p of examples){const i=patterns.findIndex(x=>x.id===p.id);if(i<0){patterns.push(p);changed=true}else{patterns[i]=p;changed=true}}
- if(changed)persist();
+ // Elk voorbeeld wordt één keer toegevoegd. Daarna is het van de gebruiker: wijzigen en verwijderen blijven behouden.
+ let seeded=[];try{seeded=JSON.parse(localStorage.getItem(SEEDED)||'[]');if(!Array.isArray(seeded))seeded=[]}catch(e){seeded=[]}
+ const fresh=examples.filter(p=>!seeded.includes(p.id)&&!patterns.some(x=>x&&x.id===p.id));
+ if(fresh.length){patterns.push(...fresh);if(!persist())return}
+ if(examples.some(p=>!seeded.includes(p.id)))try{localStorage.setItem(SEEDED,JSON.stringify([...new Set([...seeded,...examples.map(p=>p.id)])]))}catch(e){}
 }
-function persist(){try{localStorage.setItem('biljartTrainer.patterns',JSON.stringify(patterns))}catch(e){toast('Opslag vol. Maak een exportback-up.')}}
-function library(){let q=$('search').value.toLowerCase(),disc=$('disciplineFilter').value,chap=$('chapterFilter').value,items=patterns.filter(p=>(!disc||p.game===disc)&&(!chap||(p.chapter||'Basis')===chap)&&(p.name+' '+p.category+' '+p.game+' '+(p.chapter||'')+' '+(p.subchapter||'')).toLowerCase().includes(q));$('count').textContent='('+patterns.length+')';$('library').innerHTML='';if(!items.length){$('library').textContent='Nog geen opgeslagen patronen.';return}items.forEach(p=>{let row=document.createElement('div');row.className='pattern';let info=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small'),buttons=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');b.textContent=p.name;s.textContent=({three:'Driebanden',one:'Bandstoten',kader47:'Kader 47/2',kader71:'Kader 71/2'})[p.game]+' › '+(p.chapter||'Basis')+(p.subchapter?' › '+p.subchapter:'')+' · '+(p.category||'');info.append(b,s);open.textContent='Open';open.onclick=()=>load(p.id);del.textContent='×';del.className='danger';del.onclick=()=>{if(confirm('Patroon verwijderen?')){patterns=patterns.filter(x=>x.id!==p.id);persist();library()}};buttons.append(open,del);row.append(info,buttons);$('library').append(row)})}
+function persist(){
+ if(!storageBlocked)try{localStorage.setItem(STORE,JSON.stringify(patterns));memoryAhead=false;return true}catch(e){}
+ memoryAhead=true;toast('NIET opgeslagen: opslag vol of geblokkeerd. Maak een exportback-up.',5000);return false;
+}
+function library(){let q=$('search').value.toLowerCase(),disc=$('disciplineFilter').value,chap=$('chapterFilter').value,items=patterns.filter(p=>(!disc||p.game===disc)&&(!chap||(p.chapter||'Basis')===chap)&&(p.name+' '+p.category+' '+p.game+' '+(p.chapter||'')+' '+(p.subchapter||'')).toLowerCase().includes(q));$('count').textContent='('+patterns.length+')';$('library').innerHTML='';if(!items.length){$('library').textContent='Nog geen opgeslagen patronen.';return}items.forEach(p=>{let row=document.createElement('div');row.className='pattern';let info=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small'),buttons=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');b.textContent=p.name;s.textContent=({three:'Driebanden',one:'Bandstoten',kader47:'Kader 47/2',kader71:'Kader 71/2'})[p.game]+' › '+(p.chapter||'Basis')+(p.subchapter?' › '+p.subchapter:'')+' · '+(p.category||'');info.append(b,s);open.textContent='Open';open.onclick=()=>load(p.id);del.textContent='×';del.className='danger';del.onclick=()=>{if(confirm('Patroon verwijderen?')){syncFromStorage();patterns=patterns.filter(x=>x.id!==p.id);persist();library()}};buttons.append(open,del);row.append(info,buttons);$('library').append(row)})}
 function updatePosition(){let list=patterns.filter(p=>p.game===game&&(p.chapter||'Basis')===$('chapter').value);let idx=list.findIndex(p=>p.id===activeId);$('patternPosition').textContent=idx<0?'Nieuw patroon':`${$('chapter').value} · ${idx+1} van ${list.length}`}
 function browse(step){let p=patterns.filter(x=>x.game===game&&(x.chapter||'Basis')===($('chapter').value||'Basis'));if(!p.length)return;let i=p.findIndex(x=>x.id===activeId);let next=p[(i+step+p.length)%p.length];load(next.id)}
-function load(id){let p=patterns.find(x=>x.id===id);if(!p)return;activeId=p.id;$('game').value=p.game;$('chapter').value=p.chapter||'Basis';$('subchapter').value=p.subchapter||'';gridOn=!!p.gridOn;$('gridBtn').textContent=gridOn?'▦ Grid aan':'▦ Grid uit';$('gridBtn').classList.toggle('active',gridOn);game=p.game;$('patternName').value=p.name;$('category').value=p.category;$('difficulty').value=p.difficulty;$('force').value=p.force;$('thickness').value=p.thickness;$('thickness').dispatchEvent(new Event('input'));$('height').value=p.height;$('english').value=p.english;$('notes').value=p.notes;balls=JSON.parse(JSON.stringify(p.balls||[]));paths=JSON.parse(JSON.stringify(p.paths||[]));activePatternInset=p.inset?JSON.parse(JSON.stringify(p.inset)):null;undoStack=[];$('undoBtn').disabled=true;draw();updatePosition();toast('Patroon geopend')}
-$('saveBtn').addEventListener('click',()=>{let p=getPattern(),i=patterns.findIndex(x=>x.id===p.id);if(i<0)patterns.unshift(p);else patterns[i]=p;activeId=p.id;persist();library();updatePosition();toast('Patroon opgeslagen')});
-$('newBtn').addEventListener('click',()=>{activeId=null;activePatternInset=null;$('patternName').value='';$('category').value='';$('notes').value='';balls=[];paths=[];undoStack=[];$('undoBtn').disabled=true;draw();toast('Nieuw patroon gestart')});
-$('search').addEventListener('input',library);$('disciplineFilter').addEventListener('change',library);$('chapterFilter').addEventListener('change',library);$('prevPattern').addEventListener('click',()=>browse(-1));$('nextPattern').addEventListener('click',()=>browse(1));$('gridBtn').addEventListener('click',()=>{if(game!=='three'){toast('Grid is alleen beschikbaar bij driebanden');return}gridOn=!gridOn;$('gridBtn').textContent=gridOn?'▦ Grid aan':'▦ Grid uit';$('gridBtn').classList.toggle('active',gridOn);draw()});$('tableWrap').addEventListener('touchstart',e=>{window._swipeX=e.changedTouches[0].screenX},{passive:true});$('tableWrap').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-window._swipeX;if(Math.abs(dx)>65){browse(dx<0?1:-1)}},{passive:true});
+function load(id){let p=patterns.find(x=>x.id===id);if(!p||!mayLeave())return;activeId=p.id;$('game').value=p.game;$('chapter').value=p.chapter||'Basis';$('subchapter').value=p.subchapter||'';gridOn=!!p.gridOn;$('gridBtn').textContent=gridOn?'▦ Grid aan':'▦ Grid uit';$('gridBtn').classList.toggle('active',gridOn);game=p.game;$('patternName').value=p.name;$('category').value=p.category;$('difficulty').value=p.difficulty;$('force').value=p.force;$('thickness').value=p.thickness;$('thickness').dispatchEvent(new Event('input'));$('height').value=p.height;$('english').value=p.english;$('notes').value=p.notes;balls=JSON.parse(JSON.stringify(p.balls||[]));paths=JSON.parse(JSON.stringify(p.paths||[]));activePatternInset=p.inset?JSON.parse(JSON.stringify(p.inset)):null;undoStack=[];$('undoBtn').disabled=true;savedState=editState();draw();updatePosition();toast('Patroon geopend')}
+$('saveBtn').addEventListener('click',()=>{syncFromStorage();let p=getPattern(),i=patterns.findIndex(x=>x.id===p.id);if(i<0)patterns.unshift(p);else patterns[i]=p;activeId=p.id;const ok=persist();library();updatePosition();if(ok){savedState=editState();toast('Patroon opgeslagen')}});
+$('newBtn').addEventListener('click',()=>{if(!mayLeave())return;activeId=null;activePatternInset=null;$('patternName').value='';$('category').value='';$('notes').value='';balls=[];paths=[];undoStack=[];$('undoBtn').disabled=true;savedState=editState();draw();toast('Nieuw patroon gestart')});
+$('search').addEventListener('input',library);$('disciplineFilter').addEventListener('change',library);$('chapterFilter').addEventListener('change',library);$('prevPattern').addEventListener('click',()=>browse(-1));$('nextPattern').addEventListener('click',()=>browse(1));$('gridBtn').addEventListener('click',()=>{if(game!=='three'){toast('Grid is alleen beschikbaar bij driebanden');return}gridOn=!gridOn;$('gridBtn').textContent=gridOn?'▦ Grid aan':'▦ Grid uit';$('gridBtn').classList.toggle('active',gridOn);draw()});
 $('exportBtn').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(patterns,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='biljart-trainer-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('importBtn').addEventListener('click',()=>$('importFile').click());
-$('importFile').addEventListener('change',async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();data.forEach(p=>{if(!patterns.some(x=>x.id===p.id))patterns.push(p)});persist();library();toast('Back-up geïmporteerd')}catch(err){toast('Ongeldig back-upbestand')}e.target.value=''});
-seedBookExamples();draw();library();updatePosition();checkForUpdate();
+$('importFile').addEventListener('change',async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data)||data.some(p=>!p||typeof p!=='object'||!p.id))throw Error();syncFromStorage();data.forEach(p=>{if(!patterns.some(x=>x.id===p.id))patterns.push(p)});const ok=persist();library();if(ok)toast('Back-up geïmporteerd')}catch(err){toast('Ongeldig back-upbestand')}e.target.value=''});
+window.addEventListener('storage',e=>{if(e.key===STORE){syncFromStorage();library();updatePosition()}});
+seedBookExamples();savedState=editState();setView(1,0,0);draw();library();updatePosition();checkForUpdate();
+if(storageWarning)toast(storageWarning,8000);
+// Vraag de browser om de opgeslagen patronen niet automatisch op te ruimen.
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 })();
 </script></body></html>
