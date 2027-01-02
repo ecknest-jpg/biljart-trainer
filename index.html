@@ -2,7 +2,7 @@
 <html lang="nl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153b30"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Biljart Trainer 1.0.19</title>
+<title>Biljart Trainer 1.0.21</title>
 <style>
 :root{--green:#153b30;--green2:#215743;--paper:#f3f6f3;--line:#d8e1da;--ink:#17231e;--muted:#66766d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -16,7 +16,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 .table-wrap{background:#785b3d;padding:11px;border-radius:12px;touch-action:none}svg#table{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 .zoom-controls{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;margin-bottom:6px;background:#785b3d;border-radius:9px}.zoom-controls button{width:48px;min-height:44px;padding:0;font-size:22px;font-weight:700;line-height:1}.zoom-controls button:disabled{opacity:.45;cursor:default}.zoom-controls span{min-width:58px;text-align:center;color:#fff;font-weight:700}
 .strike{display:block;width:100%;max-width:340px;height:auto;margin:6px auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.strike [data-part="object"]{cursor:ew-resize}.strike [data-part="cue"]{cursor:pointer}.strike [data-part="dot"]{cursor:grab}
-.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.sidebtns button{width:100%}
+.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.sidebtns button{width:100%}.nudge{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.nudge button{padding:9px 0;min-height:44px}
 #strikeCard{display:none;width:100%;align-items:center;gap:12px;margin:8px 0;padding:8px 12px;text-align:left}#strikeCard svg{width:132px;flex:none;margin:0;pointer-events:none}#strikeCard span{min-width:0}#strikeCard small{display:block;color:var(--muted)}
 .side{display:flex;flex-direction:column;gap:12px}.hint{background:#eff5f0;padding:9px;border-radius:9px;color:#40534a;font-size:13px;margin-top:9px}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}.pattern{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px;margin-top:7px}.pattern small{display:block;color:var(--muted)}.danger{color:#a22}
@@ -24,7 +24,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 #updateGate{position:fixed;inset:0;background:rgba(12,28,21,.94);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}#updateGate.show{display:flex}#updateGate .updateCard{max-width:380px;background:#fff;color:#17231e;border-radius:18px;padding:24px}#updateGate h2{font-size:22px;margin:0 0 10px}#updateGate p{color:#53645b}#updateGate button{background:var(--green);color:white;border:0;width:100%;margin-top:12px;font-weight:700}
 @media(max-width:800px){#strikeCard{display:flex}main{grid-template-columns:1fr;padding:6px;gap:8px}button{min-height:44px;font-size:15px}.toolbar{gap:6px}.toolbar button{font-size:14px;padding:9px 8px;flex:1 1 calc(50% - 6px)}.table-wrap{padding:4px;max-width:100%;margin:auto}.table-wrap svg#table{width:100%;height:auto;max-height:none;touch-action:none}.side{display:flex}header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}main>.panel{padding:9px}}
 </style></head><body>
-<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.19</div></header>
+<header><div><div class="brand">BILJART TRAINER</div><div class="version">TRAINEN • LEREN • ANALYSEREN</div></div><div class="version" id="appVersion">VERSIE 1.0.21</div></header>
 <main>
 <section class="panel">
 <h1>Patroon-editor</h1><p class="sub">Kies een spelsoort en plaats de ballen op de matchtafel.</p>
@@ -48,12 +48,13 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <div class="grid2"><div><label>Niveau</label><select id="difficulty"><option>Basis</option><option>Gemiddeld</option><option>Gevorderd</option><option>Expert</option></select></div><div><label>Stootkracht</label><select id="force"><option>Zacht</option><option selected>Normaal</option><option>Stevig</option><option>Hard</option></select></div></div>
 <h2 style="margin-top:14px" id="strikeTitle">Baldikte en effect</h2>
 <svg class="strike" id="strike" role="img" aria-label="Baldikte en effect"></svg>
-<div class="hint" style="margin-top:0">Sleep de <b>rode stip</b> voor het effect of tik op de plek waar je de speelbal raakt. Sleep de <b>gele bal</b> voor de dikte.</div>
+<div class="hint" style="margin-top:0">Sleep de <b>rode stip</b> voor het effect of tik op de plek waar je de speelbal raakt. Dat kan over de hele bal. Sleep de <b>gele bal</b> voor de dikte.</div>
 <label for="thickness">Baldikte: <b id="thickVal"></b></label><input id="thickness" type="range" min="0" max="100" step="1" value="50"><div class="range-ends"><span>Vol</span><span>Dun</span></div>
 <label>Aan te spelen bal ligt</label><div class="grid2 sidebtns"><button type="button" data-side="Links">Links</button><button type="button" data-side="Rechts">Rechts</button></div>
 <label>Effect: <b id="effectVal"></b></label>
-<label for="height">Raakhoogte</label><select id="height"><option>Onder (trek)</option><option selected>Centrum</option><option>Boven (doorstoot)</option></select>
-<label for="english">Zijeffect</label><select id="english"><option>Geen</option><option>Links</option><option>Rechts</option></select>
+<div class="nudge"><button type="button" data-nudge="-1,0" aria-label="Effect naar links">&#9664;&#65038;</button><button type="button" data-nudge="1,0" aria-label="Effect naar rechts">&#9654;&#65038;</button><button type="button" data-nudge="0,-1" aria-label="Effect naar boven">▲</button><button type="button" data-nudge="0,1" aria-label="Effect naar onder">▼</button><button type="button" data-nudge="0,0">Midden</button></div>
+<div hidden><label for="height">Raakhoogte</label><select id="height"><option>Onder (trek)</option><option selected>Centrum</option><option>Boven (doorstoot)</option></select>
+<label for="english">Zijeffect</label><select id="english"><option>Geen</option><option>Links</option><option>Rechts</option></select></div>
 <label>Technische uitleg</label><textarea id="notes" rows="4" placeholder="Beschrijf de afstoot en aandachtspunten..."></textarea>
 <div class="actions"><button class="primary" id="saveBtn">Patroon opslaan</button><button id="newBtn">Nieuw patroon</button></div>
 </section>
@@ -62,7 +63,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.0.19';
+const APP_VERSION='1.0.21';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',X=22,Y=22,W=356,H=756;
 const svg=$('table');let game='three',tool='select',diamondsOn=true,drag=null,drawing=null,activeId=null;
 let balls=[],paths=[],pathMode='straight',undoStack=[],gridOn=false,activePatternInset=null;
@@ -250,9 +251,10 @@ $('resetBtn').addEventListener('click',()=>{if(confirm('Alle ballen en lijnen wi
 // ringen op 1/3 en 2/3 van de speelbal, kruis tot de middelste ring, rode stip met straal 0,15.
 // thickness: 0 = vol, 100 = bal net gemist; de middelpunten liggen thickness/50 balstralen uit elkaar.
 // effect: plaats van de stip in balstralen vanaf het midden (x naar rechts, y naar beneden).
-const RING=2/3,SPOT=.46,BALL=100;
+// LIMIT: de stip kan over de hele bal en blijft er net binnen.
+const LIMIT=.85,RING=2/3,SPOT=.46,BALL=100;
 let effect={x:0,y:0},objectSide='Links',strikeDrag=null,strikeDragged=false;
-function setEffect(x,y){x=Number.isFinite(x)?x:0;y=Number.isFinite(y)?y:0;const d=Math.hypot(x,y);if(d>RING){x*=RING/d;y*=RING/d}const round=v=>Math.round(v*1000)/1000||0;effect={x:round(x),y:round(y)}}
+function setEffect(x,y){x=Number.isFinite(x)?x:0;y=Number.isFinite(y)?y:0;const d=Math.hypot(x,y);if(d>LIMIT){x*=LIMIT/d;y*=LIMIT/d}const round=v=>Math.round(v*1000)/1000||0;effect={x:round(x),y:round(y)}}
 // Patronen van voor 1.0.19 kennen alleen een richting; die krijgt de afstand van de stip op de boekfoto.
 function effectFromChoice(height,english){const h=String(height||''),e=String(english||'');return{x:e==='Links'?-SPOT:e==='Rechts'?SPOT:0,y:h.startsWith('Onder')?SPOT:h.startsWith('Boven')?-SPOT:0}}
 function renderStrike(el){
@@ -266,8 +268,8 @@ function renderStrike(el){
  node('circle',{cx:effect.x*BALL,cy:effect.y*BALL,r:BALL*.15,fill:'#cf1717','data-part':'dot'},el);
 }
 function thicknessText(){const v=100-$('thickness').value,names=['Net gemist','1/8 bal','¼ bal','3/8 bal','½ bal','5/8 bal','¾ bal','7/8 bal','Vol'],i=Math.round(v/12.5);if(v===0||v===100)return names[i];return(names[i]==='Vol'||i===0?(i?'Bijna vol':'Flinterdun'):names[i])+' ('+v+'%)'}
-// Percentage van het midden (0%) tot de rand van het kruis (100%).
-function effectText(){const p=v=>Math.round(Math.abs(v)/RING*100)+'%',t=[];if(effect.x)t.push((effect.x<0?'links ':'rechts ')+p(effect.x));if(effect.y)t.push((effect.y<0?'boven ':'onder ')+p(effect.y));return t.length?t.join(', '):'geen (midden)'}
+// Percentage van het midden (0%) tot de buitenrand van de bal (100%).
+function effectText(){const p=v=>Math.round(Math.abs(v)*100)+'%',t=[];if(effect.x)t.push((effect.x<0?'links ':'rechts ')+p(effect.x));if(effect.y)t.push((effect.y<0?'boven ':'onder ')+p(effect.y));return t.length?t.join(', '):'geen (midden)'}
 function updateStrike(){
  $('height').selectedIndex=effect.y>0?0:effect.y<0?2:1;$('english').value=effect.x<0?'Links':effect.x>0?'Rechts':'Geen';
  document.querySelectorAll('[data-side]').forEach(b=>{const on=b.dataset.side===objectSide;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
@@ -282,7 +284,7 @@ function setStrike(p){
 }
 function strikePoint(e){const m=$('strike').getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return{x:q.x/BALL,y:q.y/BALL}}
 // Vlak bij een as klikt de stip erop vast, zodat zuiver links, rechts, boven of onder te kiezen is.
-function dotTo(x,y){setEffect(Math.abs(x)<.04?0:x,Math.abs(y)<.04?0:y);updateStrike()}
+function dotTo(x,y){setEffect(Math.abs(x)<.03?0:x,Math.abs(y)<.03?0:y);updateStrike()}
 function nearDot(p){return Math.hypot(p.x-effect.x,p.y-effect.y)<.32}
 $('strike').addEventListener('pointerdown',e=>{
  if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;strikeDragged=false;const p=strikePoint(e);
@@ -296,7 +298,13 @@ $('strike').addEventListener('pointermove',e=>{
  if(!strikeDragged&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<4)return;strikeDragged=true;const p=strikePoint(e);
  if(d.object){$('thickness').value=d.start+(p.x-d.from)*(objectSide==='Links'?-50:50);updateStrike()}else dotTo(p.x+d.dx,p.y+d.dy);
 });
-['pointerup','pointercancel'].forEach(t=>$('strike').addEventListener(t,()=>{strikeDrag=null}));
+$('strike').addEventListener('pointerup',e=>{
+ // Een tik vlak naast de stip geeft op een aanraakscherm geen click, dus die verwerken we hier.
+ if(strikeDrag&&strikeDrag.id===e.pointerId&&!strikeDrag.object&&!strikeDragged){const p=strikePoint(e);dotTo(p.x,p.y)}
+ strikeDrag=null;
+});
+$('strike').addEventListener('pointercancel',()=>{strikeDrag=null});
+document.querySelectorAll('[data-nudge]').forEach(b=>b.addEventListener('click',()=>{const [x,y]=b.dataset.nudge.split(',').map(Number);if(x||y)setEffect(effect.x+x*.05,effect.y+y*.05);else setEffect(0,0);updateStrike()}));
 $('strike').addEventListener('click',e=>{if(strikeDragged){strikeDragged=false;return}const p=strikePoint(e);if(Math.hypot(p.x,p.y)<=1)dotTo(p.x,p.y)});
 // Alleen op de stip het scrollen van de pagina tegenhouden.
 $('strike').addEventListener('touchstart',e=>{if(e.touches.length===1&&nearDot(strikePoint(e.touches[0]))&&e.cancelable)e.preventDefault()},{passive:false});
