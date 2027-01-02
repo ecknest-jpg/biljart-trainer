@@ -16,7 +16,7 @@ https://ecknest-jpg.github.io/biljart-trainer/
 
 ## Versie
 
-De huidige versie is **1.0.21** (zie `version.json`). Houd het versienummer in `index.html` en `version.json` altijd gelijk; de app controleert dat bij het opstarten.
+De huidige versie is **1.0.22** (zie `version.json`). Houd het versienummer in `index.html` en `version.json` altijd gelijk; de app controleert dat bij het opstarten.
 
 ## Let op
 
@@ -27,3 +27,7 @@ De tafel is een verticale matchtafel met een vaste coördinatenruimte van 400 ×
 De twee voorbeeldpatronen (Effect/English) worden één keer toegevoegd. Eigen wijzigingen eraan blijven daarna behouden. Het zijn nog benaderingen van de boekfoto's, geen exacte reconstructies.
 
 Baldikte en effect staan per patroon als `thickness` (0 = vol, 100 = net gemist), `objectSide` (Links of Rechts) en `effect` (`x` en `y` in balstralen vanaf het midden van de speelbal, `y` naar beneden).
+
+## Patronen uit het boek
+
+Een boekpatroon wordt opgemeten op de foto: eerst het perspectief corrigeren op de diamonds en rasterlijnen, daarna ballen en lijnen meten. Zulke patronen hebben `bookTable: true` (kleuren van de boektekening) en lijnen met `mode: 'book'` (alle punten verbonden, `arrows` geeft de pijlpunten). `kind: 'priority'` is een groen voorrangsstreepje bij een klospassage en `kind: 'cue'` de keu; daar is bewust geen knop voor. Wat niet in het boek staat, blijft leeg: `thickness: null` en `effect: null` betekenen "niet ingevuld".
