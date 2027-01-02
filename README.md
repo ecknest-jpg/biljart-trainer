@@ -16,7 +16,7 @@ https://ecknest-jpg.github.io/biljart-trainer/
 
 ## Versie
 
-De huidige versie is **1.0.19** (zie `version.json`). Houd het versienummer in `index.html` en `version.json` altijd gelijk; de app controleert dat bij het opstarten.
+De huidige versie is **1.0.21** (zie `version.json`). Houd het versienummer in `index.html` en `version.json` altijd gelijk; de app controleert dat bij het opstarten.
 
 ## Let op
 
