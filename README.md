@@ -16,10 +16,14 @@ https://ecknest-jpg.github.io/biljart-trainer/
 
 ## Versie
 
-De huidige startversie is **1.0.6**.
+De huidige versie is **1.0.19** (zie `version.json`). Houd het versienummer in `index.html` en `version.json` altijd gelijk; de app controleert dat bij het opstarten.
 
 ## Let op
 
 Patronen worden voorlopig lokaal in de browser opgeslagen. Gebruik **Export back-up** om een reservekopie te bewaren. De gegevens synchroniseren nog niet automatisch tussen apparaten.
 
-Dit is een eerste werkversie. De tafel- en kaderlijnen zijn in deze versie nog schematisch; officiële maatvoering en verdere trainingsfuncties volgen in latere versies.
+De tafel is een verticale matchtafel met een vaste coördinatenruimte van 400 × 800. Inzoomen verandert alleen het zichtbare deel, niet de opgeslagen posities.
+
+De twee voorbeeldpatronen (Effect/English) worden één keer toegevoegd. Eigen wijzigingen eraan blijven daarna behouden. Het zijn nog benaderingen van de boekfoto's, geen exacte reconstructies.
+
+Baldikte en effect staan per patroon als `thickness` (0 = vol, 100 = net gemist), `objectSide` (Links of Rechts) en `effect` (`x` en `y` in balstralen vanaf het midden van de speelbal, `y` naar beneden).
